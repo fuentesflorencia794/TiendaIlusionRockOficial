@@ -1,0 +1,123 @@
+
+[
+  {
+    "id": "1",
+    "name": "Riñonera rockera",
+    "category": "Accesorios",
+    "images": [
+      "assets/1.webp"
+    ],
+    "price": 14000,
+    "stock": null,
+    "sizes": [],
+    "active": true,
+    "description": "Riñonera de corderoy con diseño rockero bordado."
+  },
+  {
+    "id": "2",
+    "name": "Buzo The Beatles – Abbey Road",
+    "category": "Buzos",
+    "images": [
+      "assets/2.webp"
+    ],
+    "price": 25000,
+    "stock": null,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "active": true,
+    "description": "Buzo negro con capucha y estampado inspirado en Abbey Road."
+  },
+  {
+    "id": "3",
+    "name": "Buzo Patricio Rey",
+    "category": "Buzos",
+    "images": [
+      "assets/3.webp"
+    ],
+    "price": 25000,
+    "stock": null,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "active": true,
+    "description": "Buzo negro con capucha y estampado ricotero."
+  },
+  {
+    "id": "4",
+    "name": "Remera Charly García – Clics modernos",
+    "category": "Remeras",
+    "images": [
+      "assets/4.webp"
+    ],
+    "price": 18000,
+    "stock": null,
+    "sizes": ["S", "M", "L", "XL"],
+    "active": true,
+    "description": "Remera de rock nacional inspirada en Clics modernos. Mismo precio del talle S al XL."
+  },
+  {
+    "id": "5",
+    "name": "Gorros rockeros",
+    "category": "Accesorios",
+    "images": [
+      "assets/5.webp"
+    ],
+    "price": 9000,
+    "stock": null,
+    "sizes": [],
+    "active": true,
+    "description": "Gorros tejidos con diseños de tus bandas favoritas. Consultanos por los modelos disponibles."
+  },
+  {
+    "id": "6",
+    "name": "Remera Los Piojos – Ay Ay Ay",
+    "category": "Remeras",
+    "images": [
+      "assets/6.webp"
+    ],
+    "price": 18000,
+    "stock": null,
+    "sizes": ["S", "M", "L", "XL"],
+    "active": true,
+    "description": "Remera roja con estampado de Los Piojos. Mismo precio del talle S al XL."
+  },
+  {
+    "id": "7",
+    "name": "Remera Soda Stereo – Doble vida",
+    "category": "Remeras",
+    "images": [
+      "assets/7.webp"
+    ],
+    "price": 18000,
+    "stock": null,
+    "sizes": ["S", "M", "L", "XL"],
+    "active": true,
+    "description": "Remera negra inspirada en el álbum Doble vida de Soda Stereo. Mismo precio del talle S al XL."
+  },
+  {
+    "id": "8",
+    "name": "Mate personalizado rock nacional",
+    "category": "Mates",
+    "images": [
+      "assets/8.webp",
+      "assets/9.webp",
+      "assets/10.webp"
+    ],
+    "price": null,
+    "stock": null,
+    "sizes": [],
+    "active": true,
+    "description": "Personalizá tu mate con tu banda favorita, nombre, frase o diseño especial. Ideal para regalar y disfrutar todos los días."
+  },
+  {
+    "id": "9",
+    "name": "Vaso fernetero personalizado 1 L",
+    "category": "Vasos",
+    "images": [
+      "assets/11.webp",
+      "assets/12.webp"
+    ],
+    "price": null,
+    "stock": null,
+    "sizes": [],
+    "active": true,
+    "description": "Vaso fernetero de 1 litro personalizado con el diseño que vos elijas. Ideal para regalos, cumpleaños, eventos y souvenirs."
+  }
+]
