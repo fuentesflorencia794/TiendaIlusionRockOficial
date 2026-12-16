@@ -1,0 +1,691 @@
+
+/* ==========================================
+   ILUSIÓN ROCK
+   NUEVA SECCIÓN DE PERSONALIZADOS
+========================================== */
+
+.personalizados-section {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 85px 5vw;
+    background:
+        radial-gradient(
+            ellipse at 95% 10%,
+            rgba(180, 20, 30, 0.23),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 0% 95%,
+            rgba(160, 15, 25, 0.17),
+            transparent 45%
+        ),
+        #101010;
+    border-top: 1px solid #542428;
+    border-bottom: 1px solid #542428;
+}
+
+
+/* ==========================================
+   DISTRIBUCIÓN PRINCIPAL
+========================================== */
+
+.personalizados-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 0.85fr)
+        minmax(0, 1.65fr);
+    align-items: center;
+    gap: clamp(30px, 4vw, 65px);
+    max-width: 1700px;
+    margin: 0 auto;
+}
+
+.personalizados-copy,
+.personalizados-showcase {
+    min-width: 0;
+}
+
+
+/* ==========================================
+   TÍTULOS
+========================================== */
+
+.personalizados-copy .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #ff555b;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.personalizados-copy .eyebrow::after {
+    content: "";
+    width: 70px;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        #d93236,
+        transparent
+    );
+}
+
+.personalizados-copy h2 {
+    font-size: clamp(36px, 3.8vw, 65px);
+    line-height: 1.07;
+    margin: 16px 0;
+    letter-spacing: 0;
+}
+
+.personalizados-copy h2 em {
+    color: #e82d35;
+}
+
+.personalizados-linea {
+    width: 115px;
+    height: 5px;
+    margin: 20px 0;
+    border-radius: 50%;
+    background: #d93236;
+    transform: rotate(-3deg);
+    box-shadow: 0 0 20px #d9323644;
+}
+
+.personalizados-intro {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #d2caca;
+    margin-bottom: 25px;
+}
+
+
+/* ==========================================
+   FORMULARIO DE PRESUPUESTO
+========================================== */
+
+.personalizados-form-card {
+    padding: 22px;
+    border: 1px solid #733034;
+    border-radius: 15px;
+    background: linear-gradient(
+        150deg,
+        #1b1718,
+        #121212
+    );
+    box-shadow: 0 12px 35px #0005;
+}
+
+.personalizados-form-label {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #ff7373;
+    margin: 0 0 18px;
+}
+
+#personalizados #customForm {
+    display: grid;
+    gap: 14px;
+    width: 100%;
+}
+
+#personalizados #customForm label {
+    display: grid;
+    gap: 7px;
+    color: #f2eeee;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+#personalizados #customForm input,
+#personalizados #customForm select,
+#personalizados #customForm textarea {
+    width: 100%;
+    min-width: 0;
+    background: #222020;
+    border: 1px solid #514749;
+    border-radius: 7px;
+    color: #f5eeee;
+    padding: 12px;
+    font-size: 16px;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+#personalizados #customForm input:focus,
+#personalizados #customForm select:focus,
+#personalizados #customForm textarea:focus {
+    outline: none;
+    border-color: #ff555b;
+    box-shadow: 0 0 0 3px #d9323622;
+}
+
+#personalizados #customForm textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#personalizados #customForm .btn {
+    width: 100%;
+    padding: 15px 10px;
+    background: linear-gradient(
+        180deg,
+        #ec343c,
+        #b91924
+    );
+    border: 1px solid #ff555b;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    box-shadow: 0 5px 20px #b9192433;
+}
+
+#personalizados #customForm .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px #d9323666;
+}
+
+#personalizados #customForm small {
+    color: #bcb3b3;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* ==========================================
+   PRESENTACIÓN DE LA GALERÍA
+========================================== */
+
+.personalizados-titulo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.personalizados-titulo > span {
+    color: #ff7373;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.personalizados-titulo h3 {
+    display: inline-block;
+    position: relative;
+    font-family: Impact, "Arial Narrow", sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(25px, 3.1vw, 43px);
+    line-height: 1.2;
+    margin: 12px 0 8px;
+    padding: 10px 20px;
+    color: #fff;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        #991921 15%,
+        #d93236 50%,
+        #991921 85%,
+        transparent
+    );
+}
+
+.personalizados-titulo p {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #c7bcbc;
+}
+
+
+/* ==========================================
+   CARRUSEL PRINCIPAL
+========================================== */
+
+.personalizados-carousel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.personalizados-stage {
+    position: relative;
+    width: 100%;
+    height: clamp(300px, 34vw, 560px);
+    perspective: 1400px;
+}
+
+.personalizados-slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 55%;
+    max-width: 510px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #151515;
+    border: 1px solid #75343a;
+    border-radius: 17px;
+    opacity: 0;
+    visibility: hidden;
+    transform:
+        translate(-50%, -50%)
+        scale(0.65);
+    transition:
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease,
+        border-color 0.5s ease,
+        box-shadow 0.5s ease;
+    pointer-events: none;
+}
+
+.personalizados-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+
+/* IMAGEN CENTRAL */
+
+.personalizados-slide.is-active {
+    visibility: visible;
+    opacity: 1;
+    z-index: 3;
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+    border: 2px solid #ff4b52;
+    box-shadow:
+        0 0 0 4px #d9323618,
+        0 0 35px #d9323655,
+        0 18px 40px #0009;
+}
+
+
+/* IMAGEN ANTERIOR */
+
+.personalizados-slide.is-prev {
+    visibility: visible;
+    opacity: 0.75;
+    z-index: 2;
+    transform:
+        translate(-112%, -50%)
+        scale(0.79)
+        rotateY(15deg)
+        rotateZ(-3deg);
+}
+
+
+/* IMAGEN SIGUIENTE */
+
+.personalizados-slide.is-next {
+    visibility: visible;
+    opacity: 0.75;
+    z-index: 2;
+    transform:
+        translate(12%, -50%)
+        scale(0.79)
+        rotateY(-15deg)
+        rotateZ(3deg);
+}
+
+
+/* IMÁGENES LATERALES SECUNDARIAS */
+
+.personalizados-slide.is-far-prev {
+    visibility: visible;
+    opacity: 0.25;
+    z-index: 1;
+    transform:
+        translate(-170%, -50%)
+        scale(0.6);
+}
+
+.personalizados-slide.is-far-next {
+    visibility: visible;
+    opacity: 0.25;
+    z-index: 1;
+    transform:
+        translate(70%, -50%)
+        scale(0.6);
+}
+
+
+/* MOSTRAR UNA IMAGEN SI JAVASCRIPT NO CARGA */
+
+.personalizados-carousel:not(.carousel-ready)
+.personalizados-slide:first-child {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+
+/* ==========================================
+   FLECHAS DEL CARRUSEL
+========================================== */
+
+.personalizados-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 49px;
+    height: 49px;
+    padding: 0;
+    border-radius: 50%;
+    background: #181818e8;
+    color: white;
+    border: 1px solid #a68080;
+    font-size: 21px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition:
+        background 0.25s,
+        border-color 0.25s,
+        box-shadow 0.25s;
+}
+
+.personalizados-arrow.prev {
+    left: 9px;
+}
+
+.personalizados-arrow.next {
+    right: 9px;
+}
+
+.personalizados-arrow:hover {
+    background: #d93236;
+    border-color: #ff7373;
+    box-shadow: 0 0 20px #d9323666;
+}
+
+
+/* ==========================================
+   INDICADORES Y PAUSA
+========================================== */
+
+.personalizados-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 0;
+}
+
+.personalizados-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    flex-wrap: wrap;
+}
+
+.personalizados-dot {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 30px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.personalizados-dot::before {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 20px;
+    background: #726969;
+    transition:
+        width 0.3s,
+        background 0.3s,
+        box-shadow 0.3s;
+}
+
+.personalizados-dot.is-active::before {
+    width: 22px;
+    background: #f13c45;
+    box-shadow: 0 0 10px #d9323666;
+}
+
+.personalizados-pause {
+    border: 1px solid #574344;
+    background: #201b1c;
+    color: #d8cdcd;
+    border-radius: 6px;
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.personalizados-pause:hover {
+    color: #fff;
+    border-color: #ff555b;
+}
+
+.personalizados-galeria-texto {
+    font-size: 15px;
+    text-align: center;
+    color: #e1d5d5;
+    margin: 10px 0 25px;
+    font-style: italic;
+}
+
+
+/* ==========================================
+   BENEFICIOS INFERIORES
+========================================== */
+
+.personalizados-beneficios {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    border-top: 1px solid #542428;
+    padding-top: 25px;
+}
+
+.personalizados-beneficio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.personalizados-beneficio > span {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border: 1px solid #b92a32;
+    border-radius: 9px;
+    background: #2b171a;
+    color: #fff;
+    font-size: 22px;
+    box-shadow: 0 0 10px #d9323615;
+}
+
+.personalizados-beneficio strong {
+    font-size: 13px;
+    line-height: 1.3;
+    color: #f0e8e8;
+}
+
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .personalizados-layout {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1.3fr);
+        gap: 25px;
+    }
+
+    .personalizados-beneficios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .personalizados-beneficio {
+        justify-content: flex-start;
+    }
+
+    .personalizados-form-card {
+        padding: 16px;
+    }
+}
+
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 800px) {
+
+    .personalizados-section {
+        padding: 45px 5vw;
+    }
+
+    .personalizados-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .personalizados-copy {
+        display: contents;
+    }
+
+    .personalizados-copy .eyebrow {
+        grid-row: 1;
+        margin: 0;
+    }
+
+    .personalizados-copy h2 {
+        grid-row: 2;
+        font-size: clamp(35px, 8vw, 55px);
+        margin: -12px 0;
+    }
+
+    .personalizados-linea {
+        display: none;
+    }
+
+    .personalizados-intro {
+        grid-row: 3;
+        margin: 0;
+    }
+
+    .personalizados-showcase {
+        grid-row: 4;
+        min-width: 0;
+    }
+
+    .personalizados-form-card {
+        grid-row: 5;
+    }
+
+    .personalizados-stage {
+        height: clamp(270px, 82vw, 500px);
+    }
+
+    .personalizados-slide {
+        width: 76%;
+        border-radius: 12px;
+    }
+
+    .personalizados-slide.is-prev {
+        transform:
+            translate(-112%, -50%)
+            scale(0.72)
+            rotateY(10deg);
+    }
+
+    .personalizados-slide.is-next {
+        transform:
+            translate(12%, -50%)
+            scale(0.72)
+            rotateY(-10deg);
+    }
+
+    .personalizados-titulo h3 {
+        font-size: clamp(23px, 6vw, 35px);
+        padding: 8px 10px;
+    }
+
+    .personalizados-titulo {
+        margin-bottom: 5px;
+    }
+
+    .personalizados-arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+
+    .personalizados-arrow.prev {
+        left: 2px;
+    }
+
+    .personalizados-arrow.next {
+        right: 2px;
+    }
+
+    .personalizados-beneficios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding-bottom: 10px;
+    }
+
+    .personalizados-beneficio > span {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .personalizados-beneficio strong {
+        font-size: 12px;
+    }
+
+    .personalizados-form-card {
+        padding: 20px;
+    }
+
+    .personalizados-dot {
+        width: 22px;
+    }
+}
+
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .personalizados-slide,
+    .personalizados-dot::before,
+    .personalizados-arrow,
+    #personalizados #customForm .btn {
+        transition: none !important;
+        animation: none !important;
+    }
+}

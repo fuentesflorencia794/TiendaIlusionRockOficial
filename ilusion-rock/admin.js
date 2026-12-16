@@ -58,10 +58,29 @@ function normalize(text) {
         .replace(/\p{Diacritic}/gu, '');
 }
 
+
+// CATEGORÍAS DE INDUMENTARIA CON TALLES
+
 function isClothing(category) {
 
-    return ['Remeras', 'Buzos'].includes(category);
+    const clothingCategories = [
+
+        'Remeras',
+        'Puperas',
+        'Buzos',
+        'Baby tee',
+        'Baby tee sin manga',
+        'Musculosas unisex',
+        'Pantalones Bali',
+        'Remeras niños',
+        'Remeras lisas'
+
+    ];
+
+    return clothingCategories.includes(category);
+
 }
+
 
 function quantity(value) {
 
@@ -144,7 +163,7 @@ function renderProducts() {
     const filtered = items.filter(p => {
 
         const matchesSearch = normalize(
-            `${p.name} ${p.category}`
+            `${p.name} ${p.category} ${p.band || ''}`
         ).includes(search);
 
         const matchesCategory =
@@ -298,6 +317,7 @@ function renderProducts() {
 // CARGAR PRODUCTOS DESDE SUPABASE
 // ==========================================
 
+
 async function load() {
 
     const { data, error } = await db
@@ -309,8 +329,60 @@ async function load() {
 
     items = data || [];
 
+    updateBandOptions();
+
     updateStats();
+
     renderProducts();
+
+}
+
+
+// ==========================================
+// BANDAS Y ARTISTAS DISPONIBLES
+// ==========================================
+
+function updateBandOptions() {
+
+    const root = $('#bandOptions');
+
+    if (!root) return;
+
+    root.replaceChildren();
+
+    const bands = new Map();
+
+    for (const p of items) {
+
+        const band = String(p.band || '')
+            .trim()
+            .replace(/\s+/g, ' ');
+
+        if (band) {
+
+            const key = normalize(band);
+
+            if (!bands.has(key)) {
+                bands.set(key, band);
+            }
+
+        }
+
+    }
+
+    const sortedBands = [...bands.values()]
+        .sort((a, b) => a.localeCompare(b, 'es'));
+
+    for (const band of sortedBands) {
+
+        const option = document.createElement('option');
+
+        option.value = band;
+
+        root.append(option);
+
+    }
+
 }
 
 
@@ -464,16 +536,20 @@ function editProduct(p) {
 
     resetForm();
 
-    for (const key of [
-        'id',
-        'name',
-        'category',
-        'description',
-        'price'
-    ]) {
+    
+for (const key of [
+    'id',
+    'name',
+    'category',
+    'band',
+    'description',
+    'price'
+]) {
 
-        form.elements[key].value = p[key] ?? '';
-    }
+    form.elements[key].value = p[key] ?? '';
+
+}
+
 
     form.elements.active.checked = p.active;
 
@@ -1041,7 +1117,7 @@ form.onsubmit = async e => {
         if (isClothing(category) && !hasSizes) {
 
             throw Error(
-                'Las remeras y los buzos deben tener talles.'
+                'Esta categoría requiere al menos un talle.'
             );
         }
 
@@ -1118,11 +1194,15 @@ form.onsubmit = async e => {
 
         // INFORMACIÓN PARA SUPABASE
 
+      
         const product = {
 
             name,
 
             category,
+
+            band: f.get('band').trim()
+                .replace(/\s+/g, ' ') || null,
 
             description:
                 f.get('description').trim(),
@@ -1140,6 +1220,7 @@ form.onsubmit = async e => {
             active
 
         };
+
 
         const id = f.get('id');
 

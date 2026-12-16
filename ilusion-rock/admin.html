@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es-AR">
 
@@ -6,8 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <meta name="robots" content="noindex, nofollow">
 
@@ -32,8 +30,7 @@
 
         <a class="brand" href="index.html">
 
-            <img src="assets/0.webp"
-                 alt="Logo Ilusión Rock">
+            <img src="assets/0.webp" alt="Logo Ilusión Rock">
 
             <span>ILUSIÓN <em>ROCK</em></span>
 
@@ -72,23 +69,16 @@
 
         <!-- MENSAJES DEL SISTEMA -->
 
-        <p id="message"
-           class="notice"
-           role="status"
-           aria-live="polite"></p>
+        <p id="message" class="notice" role="status" aria-live="polite"></p>
 
 
         <!-- ==========================================
              INICIO DE SESIÓN
         ========================================== -->
 
-        <form id="login"
-              class="admin-login"
-              hidden>
+        <form id="login" class="admin-login" hidden>
 
-            <img class="admin-login-logo"
-                 src="assets/0.webp"
-                 alt="Ilusión Rock">
+            <img class="admin-login-logo" src="assets/0.webp" alt="Ilusión Rock">
 
             <h3>Ingresá a tu cuenta</h3>
 
@@ -100,11 +90,7 @@
 
                 Correo electrónico
 
-                <input name="email"
-                       type="email"
-                       autocomplete="username"
-                       placeholder="Ingresá tu correo"
-                       required>
+                <input name="email" type="email" autocomplete="username" placeholder="Ingresá tu correo" required>
 
             </label>
 
@@ -112,11 +98,8 @@
 
                 Contraseña
 
-                <input name="password"
-                       type="password"
-                       autocomplete="current-password"
-                       placeholder="Ingresá tu contraseña"
-                       required>
+                <input name="password" type="password" autocomplete="current-password"
+                    placeholder="Ingresá tu contraseña" required>
 
             </label>
 
@@ -155,9 +138,7 @@
 
                 </div>
 
-                <button id="logout"
-                        class="outline"
-                        type="button">
+                <button id="logout" class="outline" type="button">
 
                     Cerrar sesión
 
@@ -221,18 +202,13 @@
 
             <div class="admin-tabs">
 
-                <button id="showProducts"
-                        class="outline"
-                        type="button"
-                        aria-pressed="true">
+                <button id="showProducts" class="outline" type="button" aria-pressed="true">
 
                     📋 Mis productos
 
                 </button>
 
-                <button id="newProduct"
-                        class="btn"
-                        type="button">
+                <button id="newProduct" class="btn" type="button">
 
                     ＋ Agregar producto
 
@@ -245,8 +221,7 @@
                  LISTADO DE PRODUCTOS
             ========================================== -->
 
-            <section id="productsPanel"
-                     class="admin-products-panel">
+            <section id="productsPanel" class="admin-products-panel">
 
                 <h3>Mis productos</h3>
 
@@ -257,48 +232,40 @@
 
                 <div class="admin-filters">
 
-                    <input id="adminSearch"
-                           type="search"
-                           placeholder="Buscar producto..."
-                           aria-label="Buscar producto">
+                    <input id="adminSearch" type="search" placeholder="Buscar producto..." aria-label="Buscar producto">
 
-                    <select id="adminCategory"
-                            aria-label="Filtrar categoría">
 
-                        <option value="Todos">
-                            Todas las categorías
-                        </option>
 
-                        <option value="Remeras">
-                            Remeras
-                        </option>
+                    <select id="adminCategory" aria-label="Filtrar por categoría">
 
-                        <option value="Buzos">
-                            Buzos
-                        </option>
-
-                        <option value="Accesorios">
-                            Accesorios
-                        </option>
-
-                        <option value="Mates">
-                            Mates
-                        </option>
-
-                        <option value="Vasos">
-                            Vasos
-                        </option>
-
-                        <option value="Otros">
-                            Otros
-                        </option>
+                        <option value="Todos">Todas las categorías</option>
+                        <option value="Remeras">Remeras</option>
+                        <option value="Puperas">Puperas</option>
+                        <option value="Buzos">Buzos</option>
+                        <option value="Riñoneras">Riñoneras</option>
+                        <option value="Llaveros">Llaveros</option>
+                        <option value="Vasos ferneteros">Vasos ferneteros</option>
+                        <option value="Mates">Mates</option>
+                        <option value="Baby tee">Baby tee</option>
+                        <option value="Baby tee sin manga">Baby tee sin manga</option>
+                        <option value="Musculosas unisex">Musculosas unisex</option>
+                        <option value="Toallones">Toallones</option>
+                        <option value="Pantalones Bali">Pantalones Bali</option>
+                        <option value="Cinturones">Cinturones</option>
+                        <option value="Viseras">Viseras</option>
+                        <option value="Pilusos">Pilusos</option>
+                        <option value="Remeras niños">Remeras niños</option>
+                        <option value="Remeras lisas">Remeras lisas</option>
+                        <option value="Accesorios">Accesorios</option>
+                        <option value="Vasos">Vasos</option>
+                        <option value="Otros">Otros</option>
 
                     </select>
 
+
                 </div>
 
-                <div id="list"
-                     class="admin-list"></div>
+                <div id="list" class="admin-list"></div>
 
             </section>
 
@@ -307,9 +274,7 @@
                  CREAR O EDITAR PRODUCTO
             ========================================== -->
 
-            <section id="editorPanel"
-                     class="admin-editor"
-                     hidden>
+            <section id="editorPanel" class="admin-editor" hidden>
 
                 <div class="admin-editor-heading">
 
@@ -317,9 +282,7 @@
                         Nuevo producto
                     </h3>
 
-                    <button id="closeEditor"
-                            type="button"
-                            class="outline">
+                    <button id="closeEditor" type="button" class="outline">
 
                         ← Volver
 
@@ -346,8 +309,7 @@
                             del producto en la tienda.
                         </p>
 
-                        <div id="existingPhotos"
-                             class="admin-photo-grid">
+                        <div id="existingPhotos" class="admin-photo-grid">
 
                         </div>
 
@@ -370,21 +332,16 @@
                                 por archivo
                             </small>
 
-                            <input id="photos"
-                                   type="file"
-                                   name="photos"
-                                   multiple
-                                   accept="image/jpeg,image/png,image/webp">
+                            <input id="photos" type="file" name="photos" multiple
+                                accept="image/jpeg,image/png,image/webp">
 
                         </label>
 
-                        <div id="photoPreview"
-                             class="admin-photo-grid">
+                        <div id="photoPreview" class="admin-photo-grid">
 
                         </div>
 
-                        <p id="uploadStatus"
-                           role="status">
+                        <p id="uploadStatus" role="status">
 
                         </p>
 
@@ -403,10 +360,7 @@
 
                             Nombre del producto
 
-                            <input name="name"
-                                   placeholder="Ej. Remera Los Piojos"
-                                   required
-                                   maxlength="150">
+                            <input name="name" placeholder="Ej. Remera Los Piojos" required maxlength="150">
 
                         </label>
 
@@ -414,32 +368,63 @@
 
                             Categoría
 
-                            <select name="category"
-                                    id="productCategory">
 
-                                <option>Remeras</option>
+                            <select name="category" id="productCategory" required>
 
-                                <option>Buzos</option>
-
-                                <option>Accesorios</option>
-
-                                <option>Mates</option>
-
-                                <option>Vasos</option>
-
-                                <option>Otros</option>
+                                <option value="Remeras">Remeras</option>
+                                <option value="Puperas">Puperas</option>
+                                <option value="Buzos">Buzos</option>
+                                <option value="Riñoneras">Riñoneras</option>
+                                <option value="Llaveros">Llaveros</option>
+                                <option value="Vasos ferneteros">Vasos ferneteros</option>
+                                <option value="Mates">Mates</option>
+                                <option value="Baby tee">Baby tee</option>
+                                <option value="Baby tee sin manga">Baby tee sin manga</option>
+                                <option value="Musculosas unisex">Musculosas unisex</option>
+                                <option value="Toallones">Toallones</option>
+                                <option value="Pantalones Bali">Pantalones Bali</option>
+                                <option value="Cinturones">Cinturones</option>
+                                <option value="Viseras">Viseras</option>
+                                <option value="Pilusos">Pilusos</option>
+                                <option value="Remeras niños">Remeras niños</option>
+                                <option value="Remeras lisas">Remeras lisas</option>
+                                <option value="Accesorios">Accesorios</option>
+                                <option value="Vasos">Vasos</option>
+                                <option value="Otros">Otros</option>
 
                             </select>
 
+
                         </label>
+
+<label>
+
+    Banda / Artista (opcional)
+
+    <input
+        type="text"
+        name="band"
+        id="productBand"
+        list="bandOptions"
+        maxlength="100"
+        placeholder="Ej. Callejeros, Los Piojos...">
+
+    <datalist id="bandOptions"></datalist>
+
+    <small>
+        Seleccioná una banda existente o escribí
+        una nueva. Si no corresponde a ninguna
+        banda, dejá el campo vacío.
+    </small>
+
+</label>
 
                         <label>
 
                             Descripción
 
-                            <textarea name="description"
-                                      placeholder="Contanos las características del producto..."
-                                      maxlength="2000"></textarea>
+                            <textarea name="description" placeholder="Contanos las características del producto..."
+                                maxlength="2000"></textarea>
 
                         </label>
 
@@ -447,11 +432,7 @@
 
                             Precio de venta ($)
 
-                            <input type="number"
-                                   name="price"
-                                   min="1"
-                                   step="1"
-                                   placeholder="Ej. 18000">
+                            <input type="number" name="price" min="1" step="1" placeholder="Ej. 18000">
 
                             <small>
                                 Dejalo vacío si el precio
@@ -475,10 +456,7 @@
 
                             <span>
 
-                                <input type="checkbox"
-                                       id="hasSizes"
-                                       name="hasSizes"
-                                       checked>
+                                <input type="checkbox" id="hasSizes" name="hasSizes" checked>
 
                                 Este producto tiene talles
 
@@ -496,22 +474,16 @@
                                 tenés disponibles de cada talle.
                             </p>
 
-                            <div id="sizeStockRows"
-                                 class="admin-size-stock">
+                            <div id="sizeStockRows" class="admin-size-stock">
 
                             </div>
 
                             <div class="admin-add-size">
 
-                                <input id="newSize"
-                                       type="text"
-                                       maxlength="20"
-                                       placeholder="Ej. XXL"
-                                       aria-label="Nuevo talle">
+                                <input id="newSize" type="text" maxlength="20" placeholder="Ej. XXL"
+                                    aria-label="Nuevo talle">
 
-                                <button id="addSize"
-                                        class="outline"
-                                        type="button">
+                                <button id="addSize" class="outline" type="button">
 
                                     ＋ Agregar talle
 
@@ -524,18 +496,13 @@
 
                         <!-- PRODUCTOS SIN TALLES -->
 
-                        <div id="generalStockSection"
-                             hidden>
+                        <div id="generalStockSection" hidden>
 
                             <label>
 
                                 Cantidad disponible
 
-                                <input type="number"
-                                       id="generalStock"
-                                       min="0"
-                                       step="1"
-                                       value="0">
+                                <input type="number" id="generalStock" min="0" step="1" value="0">
 
                             </label>
 
@@ -554,12 +521,9 @@
 
                         </div>
 
-                        <input type="hidden"
-                               name="stock"
-                               value="0">
+                        <input type="hidden" name="stock" value="0">
 
-                        <input type="hidden"
-                               name="sizes">
+                        <input type="hidden" name="sizes">
 
                     </div>
 
@@ -576,8 +540,7 @@
 
                             <span>
 
-                                <input type="checkbox"
-                                       name="active">
+                                <input type="checkbox" name="active">
 
                                 Mostrar producto en la tienda
 
@@ -599,26 +562,19 @@
 
                     <div class="admin-form-actions">
 
-                        <button id="saveProduct"
-                                class="btn"
-                                type="submit">
+                        <button id="saveProduct" class="btn" type="submit">
 
                             ✓ Guardar producto
 
                         </button>
 
-                        <button id="reset"
-                                type="button"
-                                class="outline">
+                        <button id="reset" type="button" class="outline">
 
                             Cancelar
 
                         </button>
 
-                        <button id="deleteProduct"
-                                type="button"
-                                class="admin-danger"
-                                hidden>
+                        <button id="deleteProduct" type="button" class="admin-danger" hidden>
 
                             Eliminar producto
 
@@ -641,8 +597,7 @@
 
     <footer class="admin-footer">
 
-        <img src="assets/0.webp"
-             alt="Ilusión Rock">
+        <img src="assets/0.webp" alt="Ilusión Rock">
 
         <div>
 

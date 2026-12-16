@@ -5,6 +5,7 @@ const $ = s => document.querySelector(s);
 
 let products = [];
 let category = 'Todos';
+let selectedBand = '';
 let favOnly = false;
 let checking = false;
 let catalogReady = false;
@@ -52,32 +53,42 @@ const btn = (t, fn, cls = 'outline') => {
 };
 
 function image(src, alt) {
-
     const i = el('img');
-
     i.src = src;
     i.alt = alt;
     i.loading = 'lazy';
-
     return i;
 }
 
 function normalize(text) {
-
     return String(text || '')
         .toLowerCase()
         .normalize('NFD')
         .replace(/\p{Diacritic}/gu, '');
 }
 
-function requiereTalle(p) {
+function bandKey(value) {
+    return normalize(value)
+        .trim()
+        .replace(/\s+/g, ' ');
+}
 
-    return ['Remeras', 'Buzos'].includes(p.category)
+function requiereTalle(p) {
+    return [
+        'Remeras',
+        'Puperas',
+        'Buzos',
+        'Baby tee',
+        'Baby tee sin manga',
+        'Musculosas unisex',
+        'Pantalones Bali',
+        'Remeras niños',
+        'Remeras lisas'
+    ].includes(p.category)
         || p.sizes?.length > 0;
 }
 
 function cantidadValida(value) {
-
     const n = Number(value);
 
     return Number.isSafeInteger(n) && n >= 0
@@ -92,9 +103,6 @@ function cantidadValida(value) {
 
 function notificar(titulo, mensaje, tipo = 'success') {
 
-    // Si hay una ventana abierta, mostrar
-    // la notificación dentro de ella.
-
     const destino =
         document.querySelector('dialog[open]')
         || document.body;
@@ -103,27 +111,16 @@ function notificar(titulo, mensaje, tipo = 'success') {
         document.querySelector('#toastContainer');
 
     if (!container) {
-
-        container = el(
-            'div',
-            null,
-            'toast-container'
-        );
+        container = el('div', null, 'toast-container');
 
         container.id = 'toastContainer';
 
-        container.setAttribute(
-            'aria-live',
-            'polite'
-        );
+        container.setAttribute('aria-live', 'polite');
     }
 
     destino.append(container);
 
-    // Evitar acumular avisos repetidos.
-
-    for (const anterior of container.children) {
-
+    for (const anterior of [...container.children]) {
         if (anterior.dataset.title === titulo) {
             anterior.remove();
         }
@@ -194,7 +191,6 @@ function notificar(titulo, mensaje, tipo = 'success') {
 }
 
 function quitarToast(toast) {
-
     if (!toast.isConnected) return;
 
     toast.classList.add('toast-exit');
@@ -290,6 +286,188 @@ function avisarLimite(p, talle) {
 
 
 // ==========================================
+// NUEVOS FILTROS POR CATEGORÍA Y BANDA
+// ==========================================
+
+function filters() {
+
+    const root = $('#filters');
+
+    root.replaceChildren();
+
+    const categorias = [
+        ...new Set(
+            products
+                .filter(p => p.active)
+                .map(p => p.category)
+                .filter(Boolean)
+        )
+    ].sort((a, b) => a.localeCompare(b, 'es'));
+
+    if (
+        category !== 'Todos'
+        && !categorias.includes(category)
+    ) {
+        category = 'Todos';
+    }
+
+    // BANDAS DISPONIBLES SEGÚN LA CATEGORÍA
+
+    const bands = new Map();
+
+    for (const p of products) {
+
+        if (!p.active) continue;
+
+        if (
+            category !== 'Todos'
+            && p.category !== category
+        ) continue;
+
+        const name = String(p.band || '')
+            .trim()
+            .replace(/\s+/g, ' ');
+
+        const key = bandKey(name);
+
+        if (key && !bands.has(key)) {
+            bands.set(key, name);
+        }
+    }
+
+    if (!bands.has(selectedBand)) {
+        selectedBand = '';
+    }
+
+    // FUNCIÓN PARA CREAR DESPLEGABLES
+
+    function makeSelect(
+        id,
+        title,
+        options,
+        value,
+        change
+    ) {
+
+        const label = el(
+            'label',
+            title,
+            'catalog-filter-field'
+        );
+
+        label.htmlFor = id;
+
+        const select = el('select');
+
+        select.id = id;
+
+        for (const [key, text] of options) {
+
+            const option = el('option', text);
+
+            option.value = key;
+
+            select.append(option);
+        }
+
+        select.value = value;
+
+        select.onchange = () => {
+            change(select.value);
+        };
+
+        label.append(select);
+
+        root.append(label);
+
+        return select;
+    }
+
+    // SELECTOR DE CATEGORÍAS
+
+    makeSelect(
+        'catalogCategory',
+        'Categoría',
+        [
+            ['Todos', 'Todas las categorías'],
+            ...categorias.map(c => [c, c])
+        ],
+        category,
+        value => {
+
+            category = value;
+
+            selectedBand = '';
+
+            filters();
+
+            render();
+
+            $('#catalogCategory').focus();
+        }
+    );
+
+    // SELECTOR DE BANDAS
+
+    const bandSelect = makeSelect(
+        'catalogBand',
+        'Banda / Artista',
+        [
+            [
+                '',
+                bands.size
+                    ? 'Todas las bandas'
+                    : 'Sin bandas asignadas'
+            ],
+            ...[...bands.entries()].sort(
+                (a, b) =>
+                    a[1].localeCompare(b[1], 'es')
+            )
+        ],
+        selectedBand,
+        value => {
+
+            selectedBand = value;
+
+            render();
+        }
+    );
+
+    bandSelect.disabled = !bands.size;
+
+    // BOTÓN PARA LIMPIAR FILTROS
+
+    root.append(
+        btn(
+            'Limpiar filtros ×',
+            () => {
+
+                category = 'Todos';
+
+                selectedBand = '';
+
+                favOnly = false;
+
+                $('#search').value = '';
+
+                $('#favToggle').setAttribute(
+                    'aria-pressed',
+                    'false'
+                );
+
+                filters();
+
+                render();
+
+                $('#catalogCategory').focus();
+            },
+            'outline catalog-clear'
+        )
+    );
+}
+
+
+// ==========================================
 // MOSTRAR PRODUCTOS
 // ==========================================
 
@@ -299,15 +477,24 @@ function render() {
 
     grid.replaceChildren();
 
-    const q = normalize($('#search').value);
+    const q = bandKey($('#search').value);
 
     const visible = products.filter(p =>
-        (category === 'Todos'
+
+        p.active
+
+        && (category === 'Todos'
             || p.category === category)
+
+        && (!selectedBand
+            || bandKey(p.band) === selectedBand)
+
         && (!favOnly || fav.includes(p.id))
-        && normalize(
-            `${p.name} ${p.category}`
+
+        && bandKey(
+            `${p.name} ${p.category} ${p.band || ''}`
         ).includes(q)
+
     );
 
     $('#status').textContent = visible.length
@@ -331,13 +518,12 @@ function render() {
         const agotado = stockTotal(p) === 0;
 
         if (p.images?.length) {
-
             card.append(
                 image(p.images[0], p.name)
             );
         }
 
-        // ETIQUETA DE PRODUCTO AGOTADO
+        // PRODUCTO AGOTADO
 
         if (agotado) {
 
@@ -361,9 +547,7 @@ function render() {
                 const estaba = fav.includes(p.id);
 
                 fav = estaba
-
                     ? fav.filter(x => x !== p.id)
-
                     : [...fav, p.id];
 
                 save();
@@ -371,15 +555,12 @@ function render() {
                 render();
 
                 notificar(
-
                     estaba
                         ? 'Favorito eliminado'
                         : '¡Guardado en favoritos!',
-
                     estaba
                         ? 'El producto ya no está en tus favoritos.'
                         : 'Encontralo en tu lista de favoritos.',
-
                     estaba ? 'info' : 'favorite'
                 );
             },
@@ -413,7 +594,7 @@ function render() {
             el('p', money(p.price))
         );
 
-        // BOTÓN VER PRODUCTO
+        // VER PRODUCTO
 
         const ver = btn(
             'Ver producto',
@@ -421,18 +602,13 @@ function render() {
             'outline'
         );
 
-        // BOTÓN AGREGAR AL CARRITO
+        // AGREGAR AL CARRITO
 
         const agregar = btn(
-
             agotado
-
                 ? 'Sin stock'
-
                 : '🛒 Agregar al carrito',
-
             () => elegirTalle(p, info),
-
             'btn'
         );
 
@@ -443,48 +619,6 @@ function render() {
         card.append(info);
 
         grid.append(card);
-    }
-}
-
-
-// ==========================================
-// FILTROS POR CATEGORÍA
-// ==========================================
-
-function filters() {
-
-    const root = $('#filters');
-
-    root.replaceChildren();
-
-    const categorias = [
-        'Todos',
-        ...new Set(
-            products.map(p => p.category)
-        )
-    ];
-
-    if (!categorias.includes(category)) {
-        category = 'Todos';
-    }
-
-    for (const c of categorias) {
-
-        const b = btn(c, () => {
-
-            category = c;
-
-            filters();
-
-            render();
-        });
-
-        b.setAttribute(
-            'aria-pressed',
-            category === c
-        );
-
-        root.append(b);
     }
 }
 
@@ -518,6 +652,12 @@ function detail(p) {
         el('p', money(p.price))
     );
 
+    if (p.band) {
+        root.append(
+            el('p', `Banda / Artista: ${p.band}`)
+        );
+    }
+
     if (p.description) {
 
         root.append(
@@ -525,7 +665,7 @@ function detail(p) {
         );
     }
 
-    // MOSTRAR TALLES DISPONIBLES
+    // TALLES DISPONIBLES
 
     if (requiereTalle(p)) {
 
@@ -553,15 +693,10 @@ function detail(p) {
                     stockDisponible(p, s);
 
                 const etiqueta = el(
-
                     'span',
-
                     s,
-
                     disponible > 0
-
                         ? 'talle-etiqueta'
-
                         : 'talle-etiqueta talle-agotado'
                 );
 
@@ -638,9 +773,7 @@ function elegirTalle(p, info) {
     );
 
     if (anterior) {
-
         anterior.remove();
-
         return;
     }
 
@@ -690,15 +823,12 @@ function elegirTalle(p, info) {
                         info
                     )
                 ) {
-
                     selector.remove();
                 }
             },
 
             'talle-btn'
         );
-
-        // TALLES AGOTADOS
 
         if (disponible === 0) {
 
@@ -818,15 +948,10 @@ function agregarCarrito(p, talle, info) {
     }, 2500);
 
     notificar(
-
         '¡Producto agregado!',
-
         talle === 'Sin talle'
-
             ? `${p.name} ya está en tu carrito.`
-
             : `${p.name} · Talle ${talle}`,
-
         'success'
     );
 
@@ -879,6 +1004,8 @@ function renderCart() {
                 '×',
                 () => {
 
+                    if (checking) return;
+
                     cart = cart.filter(
                         y => y !== x
                     );
@@ -904,9 +1031,7 @@ function renderCart() {
         }
 
         const nombre = x.size === 'Sin talle'
-
             ? p.name
-
             : `${p.name} · Talle ${x.size}`;
 
         informacion.append(
@@ -919,13 +1044,9 @@ function renderCart() {
             ),
 
             el(
-
                 'p',
-
                 p.price == null
-
                     ? 'Precio a confirmar'
-
                     : `Subtotal: ${
                         money(p.price * x.qty)
                     }`
@@ -1121,22 +1242,16 @@ function avisarPedidoActualizado(resultado) {
     if (resultado.motivo === 'stock') {
 
         notificar(
-
             'El stock se actualizó',
-
             'Revisá tu carrito y ajustá las cantidades antes de continuar.',
-
             'warning'
         );
 
     } else {
 
         notificar(
-
             'Tu pedido se actualizó',
-
             'Hay cambios en los productos o precios. Revisá el nuevo total antes de continuar.',
-
             'warning'
         );
     }
@@ -1261,11 +1376,8 @@ $('#checkout').onclick = async () => {
         console.error(error);
 
         notificar(
-
             'No pudimos verificar tu pedido',
-
             'Revisá tu conexión a internet y volvé a intentarlo.',
-
             'error'
         );
 
@@ -1310,11 +1422,8 @@ $('#copiarAlias').onclick = async () => {
             '✓ Copiado';
 
         notificar(
-
             '¡Alias copiado!',
-
             'Ya podés pegarlo en tu aplicación bancaria.',
-
             'success'
         );
 
@@ -1328,11 +1437,8 @@ $('#copiarAlias').onclick = async () => {
     } catch {
 
         notificar(
-
             'Copiá el alias manualmente',
-
             alias,
-
             'info'
         );
     }
@@ -1377,19 +1483,13 @@ $('#paymentForm').onsubmit = async e => {
     if (!nombre || !entrega) {
 
         notificar(
-
             'Completá tus datos',
-
             'Ingresá tu nombre y seleccioná cómo querés recibir el pedido.',
-
             'warning'
         );
 
         return;
     }
-
-    // Abrir una pestaña desde el clic del usuario
-    // para evitar bloqueos del navegador.
 
     const ventana = window.open(
         'about:blank',
@@ -1406,7 +1506,7 @@ $('#paymentForm').onsubmit = async e => {
 
     try {
 
-        // Verificar nuevamente antes de enviar.
+        // VERIFICAR NUEVAMENTE EL PEDIDO
 
         const resultado =
             await verificarPedido();
@@ -1453,15 +1553,11 @@ $('#paymentForm').onsubmit = async e => {
             );
 
             const talle = x.size === 'Sin talle'
-
                 ? ''
-
                 : ` - Talle ${x.size}`;
 
             const subtotal = p.price == null
-
                 ? 'Precio a confirmar'
-
                 : money(p.price * x.qty);
 
             return `• ${x.qty} × ${p.name}${talle} — ${subtotal}`;
@@ -1469,9 +1565,7 @@ $('#paymentForm').onsubmit = async e => {
         }).join('\n');
 
         const importe = pendiente
-
             ? 'A confirmar'
-
             : money(total);
 
         const mensajePago =
@@ -1520,11 +1614,8 @@ $('#paymentForm').onsubmit = async e => {
         }
 
         notificar(
-
             'Pedido preparado',
-
             'Revisá el mensaje y envialo desde WhatsApp.',
-
             'success'
         );
 
@@ -1535,11 +1626,8 @@ $('#paymentForm').onsubmit = async e => {
         console.error(error);
 
         notificar(
-
             'No pudimos preparar el pedido',
-
             'Revisá tu conexión e intentá nuevamente.',
-
             'error'
         );
 
@@ -1563,11 +1651,8 @@ $('#cartOpen').onclick = () => {
     if (!catalogReady) {
 
         notificar(
-
             'Cargando catálogo',
-
             'Actualizá la página si el catálogo no se carga.',
-
             'info'
         );
 
@@ -1608,7 +1693,7 @@ document.querySelectorAll(
 
 
 // ==========================================
-// BUSCADOR
+// BUSCADOR DE PRODUCTOS Y BANDAS
 // ==========================================
 
 $('#search').oninput = render;
@@ -1648,6 +1733,7 @@ $('#customForm').onsubmit = e => {
 Producto: ${f.get('type')}
 Cantidad: ${f.get('qty')}
 Idea: ${f.get('idea')}`
+
     );
 };
 
@@ -1680,11 +1766,8 @@ try {
     console.error(error);
 
     notificar(
-
         'No pudimos cargar el catálogo',
-
         'Revisá tu conexión a internet y actualizá la página.',
-
         'error'
     );
 }

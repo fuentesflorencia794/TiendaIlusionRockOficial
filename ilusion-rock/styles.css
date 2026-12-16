@@ -2867,4 +2867,207 @@ dialog .toast-container {
 /* FIN DE NOTIFICACIONES */
 
 
+/* ==========================================
+   ILUSIÓN ROCK
+   FILTROS DESPLEGABLES DEL CATÁLOGO
+========================================== */
+
+#catalogo .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 15px;
+    padding: 22px;
+    margin: 25px 0;
+    background: linear-gradient(
+        135deg,
+        #1c1c1c,
+        #151515
+    );
+    border: 1px solid #383030;
+    border-radius: 12px;
+}
+
+
+/* CONTENEDOR DE FILTROS */
+
+#catalogo #filters {
+    display: flex;
+    flex: 1 1 600px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 15px;
+    min-width: 0;
+}
+
+
+/* TÍTULOS DE LOS DESPLEGABLES */
+
+#catalogo .catalog-filter-field {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 180px;
+    gap: 8px;
+    min-width: 0;
+    color: #f3eeee;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+/* DESPLEGABLES */
+
+#catalogo #filters select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 15px;
+    border: 1px solid #575050;
+    border-radius: 7px;
+    background: #242424;
+    color: #f5f0e8;
+    color-scheme: dark;
+    font-size: 15px;
+    cursor: pointer;
+    transition:
+        border-color .2s,
+        box-shadow .2s;
+}
+
+#catalogo #filters select:hover {
+    border-color: #d93236;
+}
+
+#catalogo #filters select:focus {
+    outline: none;
+    border-color: #f0444c;
+    box-shadow: 0 0 0 3px #d9323622;
+}
+
+#catalogo #filters select:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+#catalogo #filters select option {
+    background: #242424;
+    color: #ffffff;
+}
+
+
+/* BUSCADOR */
+
+#catalogo #search {
+    box-sizing: border-box;
+    flex: 1 1 210px;
+    min-width: 0;
+    width: auto;
+    min-height: 48px;
+    border-radius: 7px;
+    padding: 12px 15px;
+}
+
+
+/* FAVORITOS */
+
+#catalogo #favToggle {
+    min-height: 48px;
+    border-radius: 7px;
+}
+
+#catalogo #favToggle[aria-pressed="true"] {
+    color: #ff7373;
+    border-color: #d93236;
+    background: #d932361a;
+}
+
+
+/* LIMPIAR FILTROS */
+
+#catalogo .catalog-clear {
+    min-height: 48px;
+    font-size: 13px;
+    border-radius: 7px;
+    color: #ff7373;
+    white-space: nowrap;
+}
+
+#catalogo .catalog-clear:hover {
+    background: #d932361a;
+    border-color: #d93236;
+}
+
+
+/* CANTIDAD DE PRODUCTOS */
+
+#catalogo #status {
+    margin: 18px 0;
+    font-size: 14px;
+    color: #bcb7b7;
+}
+
+
+/* ==========================================
+   ADAPTACIÓN A CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+
+    #catalogo .toolbar {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    #catalogo #filters {
+        display: grid;
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+        flex: 1 1 100%;
+        gap: 12px;
+    }
+
+    #catalogo .catalog-clear {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    #catalogo #filters select {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    #catalogo #search {
+        flex: 1 1 100%;
+        width: 100%;
+        font-size: 16px;
+    }
+
+    #catalogo #favToggle {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    #catalogo #filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #catalogo #filters select {
+        transition: none;
+    }
+
+}
+
+
 /* FIN DEL ARCHIVO STYLES.CSS */

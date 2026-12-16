@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="es-AR">
 
 <head>
 
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <meta name="description"
@@ -17,60 +17,40 @@
     <link rel="icon" href="assets/0.webp">
 
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../personalizados.css">
 
 </head>
 
 <body>
 
-    <!-- ==========================================
-         ENCABEZADO Y MENÚ DE NAVEGACIÓN
-    ========================================== -->
+    <!-- ENCABEZADO -->
 
     <header>
 
         <a class="brand" href="#inicio">
-
             <img src="assets/0.webp" alt="Logo Ilusión Rock">
-
             <span>ILUSIÓN <em>ROCK</em></span>
-
         </a>
 
         <nav aria-label="Menú principal">
-
             <a href="#inicio">Inicio</a>
-
             <a href="#catalogo">Tienda</a>
-
             <a href="#personalizados">Personalizados</a>
-
             <a href="#eventos">Eventos</a>
-
             <a href="#nosotros">Nosotros</a>
-
             <a href="#contacto">Contacto</a>
-
         </nav>
 
-        <button id="cartOpen" class="outline" type="button" aria-label="Abrir carrito de compras">
-
+        <button id="cartOpen" class="outline" type="button"
+            aria-label="Abrir carrito de compras">
             🛒 Carrito (<span id="count">0</span>)
-
         </button>
 
     </header>
 
-
-    <!-- ==========================================
-         CONTENIDO PRINCIPAL
-    ========================================== -->
-
     <main id="inicio">
 
-
-        <!-- ==========================================
-             PORTADA PRINCIPAL
-        ========================================== -->
+        <!-- PORTADA PRINCIPAL -->
 
         <section class="hero">
 
@@ -104,20 +84,22 @@
 
             </div>
 
-            <div class="hero-art">
+           
+<div class="hero-art">
 
-                <img src="assets/7.webp" alt="Remera Soda Stereo">
+    <img src="assets/portada-1.webp"
+        alt="Diseño rockero Callejeros - Ilusión Rock">
 
-                <img src="assets/6.webp" alt="Remera Los Piojos">
+    <img src="assets/portada-2.webp"
+        alt="Remera personalizada Callejeros - Ilusión Rock">
 
-            </div>
+</div>
+
 
         </section>
 
 
-        <!-- ==========================================
-             CINTA ANIMADA
-        ========================================== -->
+        <!-- CINTA ANIMADA -->
 
         <div class="ticker">
 
@@ -135,9 +117,7 @@
         </div>
 
 
-        <!-- ==========================================
-             CATÁLOGO DE PRODUCTOS
-        ========================================== -->
+        <!-- CATÁLOGO DE PRODUCTOS -->
 
         <section id="catalogo" class="section">
 
@@ -145,18 +125,19 @@
                 ENCONTRÁ TU ESTILO
             </p>
 
-            <h2>El catálogo.</h2>
+            <h2> Catálogo.</h2>
 
             <div class="toolbar">
 
                 <div id="filters" class="filters"></div>
 
-                <input id="search" type="search" placeholder="Buscá tu banda o producto…" aria-label="Buscar productos">
+                <input id="search" type="search"
+                    placeholder="Buscá tu banda o producto…"
+                    aria-label="Buscar productos">
 
-                <button id="favToggle" class="outline" type="button" aria-pressed="false">
-
+                <button id="favToggle" class="outline"
+                    type="button" aria-pressed="false">
                     ♡ Favoritos
-
                 </button>
 
             </div>
@@ -169,104 +150,347 @@
 
 
         <!-- ==========================================
-             PRODUCTOS PERSONALIZADOS
+             NUEVA SECCIÓN DE PERSONALIZADOS
         ========================================== -->
 
-        <section id="personalizados" class="section custom">
+        <section id="personalizados"
+            class="section personalizados-section">
 
-            <div>
+            <div class="personalizados-layout">
 
-                <p class="eyebrow">
-                    SIN LÍMITES DE CREATIVIDAD
-                </p>
 
-                <h2>
+                <!-- COLUMNA IZQUIERDA -->
 
-                    Vos lo imaginás.<br>
+                <div class="personalizados-copy">
 
-                    <em>Nosotros lo hacemos realidad.</em>
+                    <p class="eyebrow">
+                        SIN LÍMITES DE CREATIVIDAD
+                    </p>
 
-                </h2>
+                    <h2>
+                        Vos lo imaginás.<br>
+                        <em>Nosotros lo hacemos realidad.</em>
+                    </h2>
 
-                <p>
-                    Remeras para grandes y chicos, mates y
-                    vasos ferneteros. Elegí tu idea, tu frase,
-                    tu banda o tu diseño y consultanos.
-                </p>
+                    <div class="personalizados-linea"></div>
 
-                <form id="customForm">
+                    <p class="personalizados-intro">
 
-                    <label>
+                        Personalizamos remeras para grandes
+                        y chicos, mates, vasos ferneteros
+                        y mucho más.
 
-                        ¿Qué querés personalizar?
+                        Enviános tu idea, frase, logo o diseño
+                        y lo convertimos en algo único,
+                        hecho especialmente para vos.
 
-                        <select name="type">
+                    </p>
 
-                            <option>Remera adulto</option>
 
-                            <option>Remera infantil</option>
+                    <!-- FORMULARIO DE PRESUPUESTO -->
 
-                            <option>Mate</option>
+                    <div class="personalizados-form-card">
 
-                            <option>Vaso fernetero</option>
+                        <p class="personalizados-form-label">
+                            TU IDEA EMPIEZA ACÁ
+                        </p>
 
-                            <option>Souvenirs para eventos</option>
+                        <form id="customForm">
 
-                            <option>Otro / pedido grupal</option>
+                            <label>
 
-                        </select>
+                                👕 ¿Qué querés personalizar?
 
-                    </label>
+                                <select name="type">
 
-                    <label>
+                                    <option>Remera adulto</option>
 
-                        Cantidad
+                                    <option>Remera infantil</option>
 
-                        <input type="number" name="qty" min="1" max="10000" value="1" required>
+                                    <option>Mate</option>
 
-                    </label>
+                                    <option>Vaso fernetero</option>
 
-                    <label>
+                                    <option>Souvenirs para eventos</option>
 
-                        Contanos tu idea
+                                    <option>Otro / pedido grupal</option>
 
-                        <textarea name="idea" required placeholder="Diseño, colores, talles, fecha…"></textarea>
+                                </select>
 
-                    </label>
+                            </label>
 
-                    <button class="btn" type="submit">
+                            <label>
 
-                        Solicitar presupuesto por WhatsApp ↗
+                                📦 Cantidad
 
-                    </button>
+                                <input type="number"
+                                    name="qty"
+                                    min="1"
+                                    max="10000"
+                                    value="1"
+                                    required>
 
-                    <small>
+                            </label>
 
-                        Podés adjuntar tu imagen de referencia
-                        directamente en el chat.
+                            <label>
 
-                    </small>
+                                ✎ Contanos tu idea
 
-                </form>
+                                <textarea
+                                    name="idea"
+                                    required
+                                    placeholder="Diseño, frase, colores, talles, fecha…"></textarea>
 
-            </div>
+                            </label>
 
-            <div class="custom-art">
+                            <button class="btn" type="submit">
 
-                <img src="assets/10.webp" alt="Mate personalizado" loading="lazy">
+                                Solicitar presupuesto por WhatsApp ↗
 
-                <img src="assets/12.webp" alt="Vaso personalizado" loading="lazy">
+                            </button>
 
-                <img src="assets/4.webp" alt="Remera estampada" loading="lazy">
+                            <small>
+                                Podés adjuntar tu imagen de
+                                referencia directamente en el chat.
+                            </small>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COLUMNA DERECHA: CARRUSEL -->
+
+                <div class="personalizados-showcase">
+
+                    <div class="personalizados-titulo">
+
+                        <span>✦ NUESTRO TRABAJO ✦</span>
+
+                        <h3>Trabajos personalizados</h3>
+
+                        <p>
+                            Inspirate con algunos de los diseños
+                            que ya hicimos realidad.
+                        </p>
+
+                    </div>
+
+
+                    <!-- GALERÍA AUTOMÁTICA -->
+
+                    <div id="personalizadosCarousel"
+                        class="personalizados-carousel"
+                        role="region"
+                        aria-label="Galería de trabajos personalizados"
+                        aria-roledescription="carrusel">
+
+                        <div class="personalizados-stage">
+
+                            <div class="personalizados-slide">
+
+                                <img
+                                    src="assets/personalizados/personalizado-1.webp"
+                                    alt="Remera personalizada para egresadas"
+                                    draggable="false"
+                                    loading="lazy">
+
+                            </div>
+
+                            <div class="personalizados-slide">
+
+                                <img
+                                    src="assets/personalizados/personalizado-2.webp"
+                                    alt="Remera personalizada de Patricio Rey"
+                                    draggable="false"
+                                    loading="lazy">
+
+                            </div>
+
+                            <div class="personalizados-slide">
+
+                                <img
+                                    src="assets/personalizados/personalizado-3.webp"
+                                    alt="Remera personalizada de Callejeros"
+                                    draggable="false"
+                                    loading="lazy">
+
+                            </div>
+
+                            <div class="personalizados-slide">
+
+                                <img
+                                    src="assets/personalizados/personalizado-4.webp"
+                                    alt="Remera de Las Pastillas del Abuelo"
+                                    draggable="false"
+                                    loading="lazy">
+
+                            </div>
+
+                            <div class="personalizados-slide">
+
+                                <img
+                                    src="assets/personalizados/personalizado-5.webp"
+                                    alt="Indumentaria personalizada para entrenamiento"
+                                    draggable="false"
+                                    loading="lazy">
+
+                            </div>
+
+                            <div class="personalizados-slide">
+
+                                <img
+                                    src="assets/personalizados/personalizado-6.webp"
+                                    alt="Remera personalizada con logo TABA"
+                                    draggable="false"
+                                    loading="lazy">
+
+                            </div>
+
+                            <div class="personalizados-slide">
+
+                                <img
+                                    src="assets/personalizados/personalizado-7.webp"
+                                    alt="Remera deportiva personalizada"
+                                    draggable="false"
+                                    loading="lazy">
+
+                            </div>
+
+                            <div class="personalizados-slide">
+
+                                <img
+                                    src="assets/personalizados/personalizado-8.webp"
+                                    alt="Remera personalizada con diseño de Goku"
+                                    draggable="false"
+                                    loading="lazy">
+
+                            </div>
+
+                            <div class="personalizados-slide">
+
+                                <img
+                                    src="assets/personalizados/personalizado-9.webp"
+                                    alt="Remera blanca personalizada con ilustración"
+                                    draggable="false"
+                                    loading="lazy">
+
+                            </div>
+
+                            <div class="personalizados-slide">
+
+                                <img
+                                    src="assets/personalizados/personalizado-10.webp"
+                                    alt="Remera personalizada con diseño de mascota"
+                                    draggable="false"
+                                    loading="lazy">
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- FLECHAS DEL CARRUSEL -->
+
+                        <button
+                            id="personalizadosPrev"
+                            class="personalizados-arrow prev"
+                            type="button"
+                            aria-label="Imagen anterior">
+
+                            &#10094;
+
+                        </button>
+
+                        <button
+                            id="personalizadosNext"
+                            class="personalizados-arrow next"
+                            type="button"
+                            aria-label="Imagen siguiente">
+
+                            &#10095;
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- INDICADORES -->
+
+                    <div class="personalizados-controls">
+
+                        <div id="personalizadosDots"
+                            class="personalizados-dots">
+                        </div>
+
+                        <button
+                            id="personalizadosPause"
+                            class="personalizados-pause"
+                            type="button"
+                            aria-label="Pausar carrusel">
+
+                            ❚❚
+
+                        </button>
+
+                    </div>
+
+                    <p class="personalizados-galeria-texto">
+
+                        Cada diseño cuenta una historia.
+                        ¿Cuál será la tuya?
+
+                    </p>
+
+
+                    <!-- BENEFICIOS -->
+
+                    <div class="personalizados-beneficios">
+
+                        <div class="personalizados-beneficio">
+
+                            <span>🎨</span>
+
+                            <strong>Diseños únicos</strong>
+
+                        </div>
+
+                        <div class="personalizados-beneficio">
+
+                            <span>⚙</span>
+
+                            <strong>Hecho a pedido</strong>
+
+                        </div>
+
+                        <div class="personalizados-beneficio">
+
+                            <span>📷</span>
+
+                            <strong>Ejemplos reales</strong>
+
+                        </div>
+
+                        <div class="personalizados-beneficio">
+
+                            <span>♡</span>
+
+                            <strong>Hecho para vos</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- ==========================================
-             EVENTOS Y SOUVENIRS
-        ========================================== -->
+        <!-- EVENTOS Y SOUVENIRS -->
 
         <section id="eventos" class="section events">
 
@@ -289,8 +513,8 @@
                     únicos y personalizados.
 
                     Creamos <strong>remeras para todas
-                        las edades, vasos ferneteros, mates
-                        y souvenirs</strong> con el diseño,
+                    las edades, vasos ferneteros, mates
+                    y souvenirs</strong> con el diseño,
                     nombre, frase o imagen que vos elijas.
 
                 </p>
@@ -306,14 +530,9 @@
 
                 <div class="evento-beneficios">
 
-
-                    <!-- DISEÑOS A MEDIDA -->
-
                     <article class="evento-tarjeta">
 
-                        <span class="evento-icono">
-                            🎨
-                        </span>
+                        <span class="evento-icono">🎨</span>
 
                         <h3>Diseños a medida</h3>
 
@@ -324,14 +543,9 @@
 
                     </article>
 
-
-                    <!-- PEDIDOS GRUPALES -->
-
                     <article class="evento-tarjeta">
 
-                        <span class="evento-icono">
-                            📦
-                        </span>
+                        <span class="evento-icono">📦</span>
 
                         <h3>Pedidos grupales</h3>
 
@@ -342,14 +556,9 @@
 
                     </article>
 
-
-                    <!-- RECUERDOS ÚNICOS -->
-
                     <article class="evento-tarjeta">
 
-                        <span class="evento-icono">
-                            🎁
-                        </span>
+                        <span class="evento-icono">🎁</span>
 
                         <h3>Recuerdos únicos</h3>
 
@@ -365,24 +574,21 @@
                 <p class="evento-frase">
 
                     <strong>
-
                         ¡Contanos tu idea y nosotros nos
                         encargamos de hacerla realidad!
-
                     </strong>
 
                 </p>
 
                 <p>
-
                     Consultanos por presupuestos,
                     cantidades y diseños personalizados.
-
                 </p>
 
                 <a class="evento-boton"
                     href="https://wa.me/5491128556351?text=Hola%20Ilusion%20Rock!%20Quiero%20cotizar%20productos%20personalizados%20para%20mi%20evento."
-                    target="_blank" rel="noopener noreferrer">
+                    target="_blank"
+                    rel="noopener noreferrer">
 
                     ¡Personalizá tu evento! ↗
 
@@ -393,24 +599,18 @@
         </section>
 
 
-        <!-- ==========================================
-             SOBRE NOSOTROS
-        ========================================== -->
+        <!-- SOBRE NOSOTROS -->
 
         <section id="nosotros" class="section nosotros">
 
             <div class="nosotros-contenido">
 
                 <span class="eyebrow">
-
                     DETRÁS DE CADA DISEÑO, UNA HISTORIA
-
                 </span>
 
                 <h2>
-
                     Somos <em>Ilusión Rock.</em>
-
                 </h2>
 
                 <p>
@@ -449,7 +649,6 @@
                 <div class="nosotros-frase">
 
                     Más que una marca,<br>
-
                     una forma de expresarte.
 
                 </div>
@@ -465,16 +664,12 @@
         </section>
 
 
-        <!-- ==========================================
-             CONTACTO Y REDES SOCIALES
-        ========================================== -->
+        <!-- CONTACTO -->
 
         <section id="contacto" class="section contacto">
 
             <span class="eyebrow">
-
                 ESTAMOS PARA AYUDARTE
-
             </span>
 
             <h2>Hablemos<em>.</em></h2>
@@ -490,20 +685,27 @@
 
             <div class="contacto-grid">
 
-
                 <!-- INSTAGRAM -->
 
-                <a class="contacto-tarjeta instagram-card" href="https://www.instagram.com/ilusionrock_/"
-                    target="_blank" rel="noopener noreferrer">
+                <a class="contacto-tarjeta instagram-card"
+                    href="https://www.instagram.com/ilusionrock_/"
+                    target="_blank"
+                    rel="noopener noreferrer">
 
-                    <svg class="contacto-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    <svg class="contacto-icono"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
                         aria-hidden="true">
 
-                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <rect x="3" y="3"
+                            width="18" height="18" rx="5"/>
 
-                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="12" cy="12" r="4"/>
 
-                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                        <circle cx="17.5" cy="6.5" r="1"
+                            fill="currentColor" stroke="none"/>
 
                     </svg>
 
@@ -512,16 +714,12 @@
                     <strong>@ilusionrock_</strong>
 
                     <p>
-
                         Seguinos y descubrí las últimas
                         novedades, diseños y nuevos ingresos.
-
                     </p>
 
                     <span class="contacto-link">
-
                         Seguinos ↗
-
                     </span>
 
                 </a>
@@ -531,18 +729,25 @@
 
                 <a class="contacto-tarjeta whatsapp-card"
                     href="https://wa.me/5491128556351?text=Hola%20Ilusion%20Rock!%20Queria%20hacerles%20una%20consulta."
-                    target="_blank" rel="noopener noreferrer">
+                    target="_blank"
+                    rel="noopener noreferrer">
 
-                    <svg class="contacto-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="contacto-icono"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
 
                         <path d="M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4
-                                 L3 20l1.1-4.5a8.5 8.5 0 1 1 16.4-4z" />
+                            L3 20l1.1-4.5a8.5 8.5 0 1 1 16.4-4z"/>
 
                         <path d="M9 7.5c-2 0-2 3 0 5.5s5 4 6.5 2.5
-                                 l1-1.5-3-1.5-1 1
-                                 c-1.5-.5-2.5-1.5-3-3
-                                 l1-1-1.5-2z" />
+                            l1-1.5-3-1.5-1 1
+                            c-1.5-.5-2.5-1.5-3-3
+                            l1-1.5-2z"/>
 
                     </svg>
 
@@ -551,34 +756,35 @@
                     <strong>11 2855-6351</strong>
 
                     <p>
-
                         Atención personalizada, consultas
                         sobre productos y presupuestos especiales.
-
                     </p>
 
                     <span class="contacto-link">
-
                         Escribinos ↗
-
                     </span>
 
                 </a>
 
 
-                <!-- UBICACIÓN Y ENTREGAS -->
+                <!-- UBICACIÓN -->
 
                 <a class="contacto-tarjeta ubicacion-card"
                     href="https://wa.me/5491128556351?text=Hola%20Ilusion%20Rock!%20Queria%20consultar%20por%20envios%20y%20puntos%20de%20encuentro."
-                    target="_blank" rel="noopener noreferrer">
+                    target="_blank"
+                    rel="noopener noreferrer">
 
-                    <svg class="contacto-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    <svg class="contacto-icono"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
                         aria-hidden="true">
 
                         <path d="M20 10c0 6-8 11-8 11S4 16 4 10
-                                 a8 8 0 1 1 16 0z" />
+                            a8 8 0 1 1 16 0z"/>
 
-                        <circle cx="12" cy="10" r="2.5" />
+                        <circle cx="12" cy="10" r="2.5"/>
 
                     </svg>
 
@@ -587,17 +793,13 @@
                     <strong>Quilmes, Buenos Aires</strong>
 
                     <p>
-
                         Realizamos envíos y coordinamos
                         puntos de encuentro para que puedas
                         recibir tus productos.
-
                     </p>
 
                     <span class="contacto-link">
-
                         Consultanos por las entregas ↗
-
                     </span>
 
                 </a>
@@ -609,25 +811,25 @@
     </main>
 
 
-    <!-- ==========================================
-         PIE DE PÁGINA
-    ========================================== -->
+    <!-- PIE DE PÁGINA -->
 
     <footer>
 
-        <img src="assets/0.webp" alt="Logo Ilusión Rock" loading="lazy">
+        <img src="assets/0.webp"
+            alt="Logo Ilusión Rock"
+            loading="lazy">
 
         <div>
 
             <strong>ILUSIÓN ROCK</strong>
 
             <p>
-
                 Quilmes · Envíos y puntos de encuentro
-
             </p>
 
-            <a href="https://www.instagram.com/ilusionrock_/" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.instagram.com/ilusionrock_/"
+                target="_blank"
+                rel="noopener noreferrer">
 
                 Instagram @ilusionrock_
 
@@ -635,16 +837,16 @@
 
             ·
 
-            <a href="https://wa.me/5491128556351" target="_blank" rel="noopener noreferrer">
+            <a href="https://wa.me/5491128556351"
+                target="_blank"
+                rel="noopener noreferrer">
 
                 WhatsApp
 
             </a>
 
             <p class="footer-copy">
-
                 © Ilusión Rock. Todos los derechos reservados.
-
             </p>
 
         </div>
@@ -658,37 +860,44 @@
     </footer>
 
 
-    <!-- ==========================================
-         BOTÓN FLOTANTE DE WHATSAPP
-    ========================================== -->
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
 
-    <a class="wa" href="https://wa.me/5491128556351?text=Hola%20Ilusion%20Rock!%20Queria%20hacerles%20una%20consulta."
-        target="_blank" rel="noopener noreferrer" aria-label="Contactar a Ilusión Rock por WhatsApp"
+    <a class="wa"
+        href="https://wa.me/5491128556351?text=Hola%20Ilusion%20Rock!%20Queria%20hacerles%20una%20consulta."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar a Ilusión Rock por WhatsApp"
         title="¡Escribinos por WhatsApp!">
 
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24"
+            width="28" height="28"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
 
             <path d="M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4
-                     L3 20l1.1-4.5a8.5 8.5 0 1 1 16.4-4z" />
+                L3 20l1.1-4.5a8.5 8.5 0 1 1 16.4-4z"/>
 
             <path d="M9 7.5c-2 0-2 3 0 5.5s5 4 6.5 2.5
-                     l1-1.5-3-1.5-1 1
-                     c-1.5-.5-2.5-1.5-3-3
-                     l1-1-1.5-2z" />
+                l1-1.5-3-1.5-1 1
+                c-1.5-.5-2.5-1.5-3-3
+                l1-1.5-2z"/>
 
         </svg>
 
     </a>
 
 
-    <!-- ==========================================
-         VENTANA INDIVIDUAL DEL PRODUCTO
-    ========================================== -->
+    <!-- DETALLE DEL PRODUCTO -->
 
     <dialog id="detail" aria-label="Detalle del producto">
 
-        <button class="close" type="button" aria-label="Cerrar producto">
+        <button class="close"
+            type="button"
+            aria-label="Cerrar producto">
 
             ×
 
@@ -699,22 +908,20 @@
     </dialog>
 
 
-    <!-- ==========================================
-         CARRITO - PASO 1 DE 2
-    ========================================== -->
+    <!-- CARRITO -->
 
     <dialog id="cart" aria-labelledby="cartTitle">
 
-        <button class="close" type="button" aria-label="Cerrar carrito">
+        <button class="close"
+            type="button"
+            aria-label="Cerrar carrito">
 
             ×
 
         </button>
 
         <span class="paso-compra">
-
             PASO 1 DE 2
-
         </span>
 
         <h2 id="cartTitle">Tu carrito</h2>
@@ -724,9 +931,7 @@
         <div id="total" aria-live="polite"></div>
 
         <p class="nota-entrega">
-
             Envíos y puntos de encuentro a coordinar.
-
         </p>
 
         <button id="checkout" class="btn" type="button">
@@ -738,22 +943,20 @@
     </dialog>
 
 
-    <!-- ==========================================
-         DATOS DE PAGO - PASO 2 DE 2
-    ========================================== -->
+    <!-- DATOS DE PAGO -->
 
     <dialog id="payment" aria-labelledby="paymentTitle">
 
-        <button class="close" type="button" aria-label="Cerrar ventana de pago">
+        <button class="close"
+            type="button"
+            aria-label="Cerrar ventana de pago">
 
             ×
 
         </button>
 
         <span class="paso-compra">
-
             PASO 2 DE 2
-
         </span>
 
         <h2 id="paymentTitle">Datos de pago</h2>
@@ -761,89 +964,72 @@
         <div id="paymentTotal"></div>
 
 
-        <!-- DATOS DE TRANSFERENCIA -->
+        <!-- DATOS BANCARIOS -->
 
-        <div class="datos-pago">
+        <div id="datosBancarios" class="datos-pago" hidden>
 
-            <h3>💳 Pago por transferencia</h3>
+            <h3>💳 Datos para la transferencia</h3>
 
-            <p>
+            <div class="alias-contenedor">
 
-                Realizá el pago de tu compra mediante
-                transferencia a la siguiente cuenta.
+                <div>
 
-            </p>
+                    <small>Alias bancario</small>
 
-            
-<div id="datosBancarios" class="datos-pago" hidden>
-
-    <h3>💳 Datos para la transferencia</h3>
-
-    <div class="alias-contenedor">
-
-        <div>
-
-            <small>Alias bancario</small>
-
-            <strong id="aliasPago">ilusionrock</strong>
-
-        </div>
-
-        <button id="copiarAlias"
-                type="button"
-                class="outline">
-
-            Copiar alias
-
-        </button>
-
-    </div>
-
-    <p>
-        <strong>Titular:</strong>
-        Luca Benjamin Melida Bertinat
-    </p>
-
-    <p>
-        <strong>CUIT/CUIL:</strong>
-        20-49362366-5
-    </p>
-
-    <p>
-        <strong>Entidad bancaria:</strong>
-        Ualá Bank S.A.U.
-    </p>
-
-    <p>
-        <strong>Moneda:</strong>
-        Pesos argentinos (ARS)
-    </p>
-
-    <p class="instrucciones-pago">
-
-        Una vez confirmada la disponibilidad y el costo
-        de entrega, realizá la transferencia y envianos
-        el comprobante por WhatsApp junto con el resumen
-        de tu pedido.
-
-    </p>
-
-</div>
-
-
-                    <button id="copiarAlias" class="outline" type="button">
-
-                        Copiar alias
-
-                    </button>
+                    <strong id="aliasPago">ilusionrock</strong>
 
                 </div>
 
+                <button id="copiarAlias"
+                    type="button"
+                    class="outline">
+
+                    Copiar alias
+
+                </button>
+
             </div>
 
-            <p id="estadoPago" role="status"></p>
+            <p>
+
+                <strong>Titular:</strong>
+                Luca Benjamin Melida Bertinat
+
+            </p>
+
+            <p>
+
+                <strong>CUIT/CUIL:</strong>
+                20-49362366-5
+
+            </p>
+
+            <p>
+
+                <strong>Entidad bancaria:</strong>
+                Ualá Bank S.A.U.
+
+            </p>
+
+            <p>
+
+                <strong>Moneda:</strong>
+                Pesos argentinos (ARS)
+
+            </p>
+
+            <p class="instrucciones-pago">
+
+                Una vez confirmada la disponibilidad y el costo
+                de entrega, realizá la transferencia y envianos
+                el comprobante por WhatsApp junto con el resumen
+                de tu pedido.
+
+            </p>
 
         </div>
+
+        <p id="estadoPago" role="status"></p>
 
 
         <!-- DATOS DEL COMPRADOR -->
@@ -851,43 +1037,35 @@
         <form id="paymentForm">
 
             <label for="customerName">
-
                 Nombre y apellido
-
             </label>
 
-            <input id="customerName" type="text" placeholder="Ingresá tu nombre completo" autocomplete="name" required>
+            <input id="customerName"
+                type="text"
+                placeholder="Ingresá tu nombre completo"
+                autocomplete="name"
+                required>
 
             <label for="deliveryMethod">
-
                 Modalidad de entrega
-
             </label>
 
             <select id="deliveryMethod" required>
 
                 <option value="">
-
                     Seleccioná una opción
-
                 </option>
 
                 <option value="Envío a domicilio">
-
                     Envío a domicilio
-
                 </option>
 
                 <option value="Punto de encuentro">
-
                     Punto de encuentro
-
                 </option>
 
                 <option value="A coordinar">
-
                     A coordinar
-
                 </option>
 
             </select>
@@ -900,7 +1078,9 @@
 
             </p>
 
-            <button id="sendPayment" class="btn-whatsapp" type="submit">
+            <button id="sendPayment"
+                class="btn-whatsapp"
+                type="submit">
 
                 Enviar pedido y comprobante por WhatsApp ↗
 
@@ -908,7 +1088,9 @@
 
         </form>
 
-        <button id="backToCart" class="outline" type="button">
+        <button id="backToCart"
+            class="outline"
+            type="button">
 
             ← Volver al carrito
 
@@ -923,11 +1105,11 @@
     </dialog>
 
 
-    <!-- ==========================================
-         CONEXIÓN CON JAVASCRIPT
-    ========================================== -->
+    <!-- CONEXIONES CON JAVASCRIPT -->
 
     <script type="module" src="shop.js"></script>
+
+    <script src="../personalizados.js" defer></script>
 
 </body>
 
